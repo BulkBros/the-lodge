@@ -5,6 +5,8 @@ Private accountability dashboard for James and Maxwell. Static site deployed on 
 ## Files
 - `index.html` — the whole app. Template markup (inline styles only) between `<x-dc>` tags, plus a `<script data-dc-script>` block containing `class Component extends DCLogic { ... }` with all logic.
 - `support.js` — runtime that renders index.html. Do not edit.
+- `api/weekly-summary.js` — Saturday reading recap. GET returns the recap for the latest closed week (Sun–Sat, closes Sat 5 PM ET); the first call after close has Claude (`claude-opus-5-5`, effort low, structured JSON, `fallbacks: "default"`) summarize each person's book notes dated in that week, then stores it at `lodge:recap:<sunday>`. Idempotent: lock + max 4 attempts, last attempt stores raw notes. Does nothing until `ANTHROPIC_API_KEY` is set in Vercel. Cron in `vercel.json` (Sat 22:15 UTC). Page shows a Home card + a once-per-device pop-up (`jm-lodge-recap-seen`); hidden when nobody wrote notes.
+- `lib/redis.js` — shared Upstash REST helper. `package.json` pins `@anthropic-ai/sdk`.
 - `api/items.js` — Vercel function: the shared store. GET all items, POST upsert list, DELETE ?id=. Uses Upstash Redis (Vercel Storage, env `KV_REST_API_URL` / `KV_REST_API_TOKEN`), one hash `lodge:items`. No npm dependencies.
 
 ## Template rules

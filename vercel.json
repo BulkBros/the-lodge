@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/weekly-summary.js": { "maxDuration": 60 }
+  },
+  "crons": [
+    { "path": "/api/weekly-summary", "schedule": "15 22 * * 6" }
+  ]
+}
