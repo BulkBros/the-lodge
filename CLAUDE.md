@@ -5,6 +5,7 @@ Private accountability dashboard for James and Maxwell. Static site deployed on 
 ## Files
 - `index.html` — the whole app. Template markup (inline styles only) between `<x-dc>` tags, plus a `<script data-dc-script>` block containing `class Component extends DCLogic { ... }` with all logic.
 - `support.js` — runtime that renders index.html. Do not edit.
+- `api/items.js` — Vercel function: the shared store. GET all items, POST upsert list, DELETE ?id=. Uses Upstash Redis (Vercel Storage, env `KV_REST_API_URL` / `KV_REST_API_TOKEN`), one hash `lodge:items`. No npm dependencies.
 
 ## Template rules
 - `{{ path }}` holes are dotted lookups only (no expressions). Compute values in `renderVals()` and return them by name.
@@ -13,11 +14,11 @@ Private accountability dashboard for James and Maxwell. Static site deployed on 
 - Styles are inline; no CSS classes.
 
 ## Data
-- `upd(fn)` mutates a copy of `state.data`, saves to localStorage, and syncs to Supabase (`SUPABASE_URL` / `SUPABASE_KEY` constants near the top of the script) via table `lodge_items`.
+- `upd(fn)` mutates a copy of `state.data`, saves to localStorage, and syncs changed items to `/api/items`. The page re-reads every 10 s only while visible (keeps Upstash pay-as-you-go usage tiny). No password by James's choice: data isn't sensitive.
 - Collections: checkins, books, posts, challenges, thoughts, days, categories.
 - Books: status `finished` | `reading` | `past`. `past` (Read before) never counts toward the 12; optional `year`. Each book can carry `notes: [{id, text, date, createdAt}]` (owner-only edits), shown on the `book` page.
 - Thoughts: sticky notes `{id, person, kind: 'quote'|'thought', text, source, color, date, createdAt}`.
-- First connect on a device merges its local-only items into the shared table (it never overwrites them). Table setup: `supabase-setup.sql`.
+- First connect on a device merges its local-only items into the shared table (it never overwrites them).
 - Phone: `data-hide-sm` attribute hides an element under 600px (rule in the `<helmet>` style block).
 
 ## Standards
@@ -25,4 +26,4 @@ Private accountability dashboard for James and Maxwell. Static site deployed on 
 - Red (#D92D20 / #F04438) only for the countdown and anything missed or behind standard. No gamification.
 
 ## Test locally
-`npx serve .` then open http://localhost:3000
+`npx serve .` then open http://localhost:3000 (the header will say "Not synced" because `/api/items` only runs on Vercel; everything still saves in the browser).

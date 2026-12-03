@@ -802,13 +802,11 @@ input,textarea,button{font-family:inherit}
 const P = ['James', 'Maxwell'];
 const COL = { James: '#4659D6', Maxwell: '#A8794A' };
 const RED = '#D92D20', INK = '#18181B', MUTED = '#6E6E73', TRACK = '#ECEBE6';
-const KEY = 'jm-lodge-v3', MEKEY = 'jm-ledger-me';
+const KEY = 'jm-lodge-v3', MEKEY = 'jm-ledger-me', JOINKEY = 'jm-lodge-joined';
 const TARGET = Date.parse('2036-01-01T00:00:00-05:00');
-// Shared database (Supabase). Paste your Project URL and anon public key here.
-const SUPABASE_URL = '';
-const SUPABASE_KEY = '';
-const DB = SUPABASE_URL && SUPABASE_KEY ? SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/lodge_items' : null;
-const DBH = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' };
+// Shared database: Upstash Redis through Vercel Storage, reached via the api/items.js function on the same site.
+const DB = '/api/items';
+const DBH = { 'Content-Type': 'application/json' };
 const COLLS = ['checkins', 'books', 'posts', 'challenges', 'thoughts'];
 const NOTE_COLORS = [['yellow', 'Yellow', '#FFF0A0'], ['pink', 'Pink', '#FFD3DF'], ['blue', 'Blue', '#CFE6FF'], ['green', 'Green', '#D3F2C8'], ['orange', 'Orange', '#FFDDB8']];
 const noteBg = k => (NOTE_COLORS.find(c => c[0] === k) || NOTE_COLORS[0])[2];
@@ -867,16 +865,19 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.timer = setInterval(() => this.setState({ now: Date.now() }), 1000);
-    if (DB) { this.pull(true); this.poll = setInterval(() => this.pull(false), 8000); window.addEventListener('focus', this.onFocus = () => this.pull(false)); }
+    // Check for the other person's changes every 10 s, but only while the page is on screen (keeps storage usage tiny).
+    if (DB) { this.pull(true); this.poll = setInterval(() => { if (typeof document === 'undefined' || document.visibilityState === 'visible') this.pull(false); }, 10000); window.addEventListener('focus', this.onFocus = () => this.pull(false)); }
   }
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.poll); if (this.onFocus) window.removeEventListener('focus', this.onFocus); }
   async pull(first) {
     if (this.pending) return;
     try {
-      const r = await fetch(DB + '?select=id,kind,data', { headers: DBH }); if (!r.ok) throw new Error(r.status);
+      const r = await fetch(DB, { headers: DBH, cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
       let rows = await r.json();
-      if (first) {
-        // First connect on this device: upload anything only this device has, so nothing entered before syncing is lost.
+      let joined = false; try { joined = localStorage.getItem(JOINKEY) === '1'; } catch (e) {}
+      if (!joined) {
+        // First connect ever on this device: upload anything only this device has, so nothing entered before syncing is lost.
+        // Only once — after that the shared copy wins, so deletions made elsewhere stay deleted.
         const local = toItems(this.state.data), remote = {}; rows.forEach(x => { remote[x.id] = x; });
         const up = [];
         Object.values(local).forEach(x => {
@@ -887,7 +888,8 @@ class Component extends DCLogic {
             if (!rm || merged.length !== rm.data.list.length) up.push({ id: x.id, kind: x.kind, data: Object.assign({}, x.data, { list: merged }) });
           } else if (!rm) up.push(x);
         });
-        if (up.length) { await this.push(up, []); const byId = {}; rows.concat(up).forEach(x => { byId[x.id] = x; }); rows = Object.values(byId); }
+        if (up.length) { const ok = await this.push(up, []); if (!ok) throw new Error('merge upload failed'); const byId = {}; rows.concat(up).forEach(x => { byId[x.id] = x; }); rows = Object.values(byId); }
+        try { localStorage.setItem(JOINKEY, '1'); } catch (e) {}
       }
       const d = fromItems(rows);
       try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
@@ -897,10 +899,10 @@ class Component extends DCLogic {
   async push(up, del) {
     this.pending = (this.pending || 0) + 1; this.setState({ sync: 'saving' });
     try {
-      if (up.length) { const r = await fetch(DB, { method: 'POST', headers: Object.assign({ Prefer: 'resolution=merge-duplicates' }, DBH), body: JSON.stringify(up.map(x => Object.assign({}, x, { updated_at: new Date().toISOString() }))) }); if (!r.ok) throw new Error(r.status); }
-      for (const id of del) { const r = await fetch(DB + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: DBH }); if (!r.ok) throw new Error(r.status); }
-      this.pending--; this.setState({ sync: 'ok' });
-    } catch (e) { this.pending--; this.setState({ sync: 'error' }); }
+      if (up.length) { const r = await fetch(DB, { method: 'POST', headers: DBH, body: JSON.stringify(up.map(x => Object.assign({}, x, { updated_at: new Date().toISOString() }))) }); if (!r.ok) throw new Error(r.status); }
+      for (const id of del) { const r = await fetch(DB + '?id=' + encodeURIComponent(id), { method: 'DELETE', headers: DBH }); if (!r.ok) throw new Error(r.status); }
+      this.pending--; this.setState({ sync: 'ok' }); return true;
+    } catch (e) { this.pending--; this.setState({ sync: 'error' }); return false; }
   }
 
   upd(fn) {
