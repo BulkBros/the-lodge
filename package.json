@@ -1,8 +1,0 @@
-{
-  "name": "the-lodge",
-  "private": true,
-  "description": "James and Maxwell's accountability dashboard. Static page + Vercel functions in api/.",
-  "dependencies": {
-    "@anthropic-ai/sdk": "1.10.0"
-  }
-}

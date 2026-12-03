@@ -83,17 +83,19 @@ input,textarea,button{font-family:inherit}
   <section data-screen-label="Reading recap" style="background:#FFFEFB;border:1px solid #E7E6E1;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
       <span style="font-size:13px;font-weight:500">Saturday reading recap</span>
-      <span style="font-size:12px;color:#8E8E93">{{ recapRange }} · from your book notes</span>
+      <span style="font-size:12px;color:#8E8E93">{{ recapRange }} · your book notes from the week</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 32px">
       <sc-for list="{{ recapPeople }}" as="rp" hint-placeholder-count="2">
         <div style="min-width:0;display:flex;flex-direction:column;gap:8px">
           <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#6E6E73"><span style="width:20px;height:20px;border-radius:50%;background:{{ rp.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600">{{ rp.initial }}</span><span style="color:#18181B;font-weight:500">{{ rp.name }}</span><span>{{ rp.meta }}</span></div>
-          <sc-if value="{{ rp.hasSummary }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.55;color:#1E1E1E;text-wrap:pretty">{{ rp.summary }}</p>
-          </sc-if>
-          <sc-for list="{{ rp.takeaways }}" as="tk" hint-placeholder-count="3">
-            <div style="display:flex;gap:8px;font-size:14px;line-height:1.45;color:#3A3A3A"><span style="color:#B5B5B9">—</span><span>{{ tk.t }}</span></div>
+          <sc-for list="{{ rp.books }}" as="rb" hint-placeholder-count="1">
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="font-family:'Source Serif 4',Georgia,serif;font-size:15px;font-weight:600;color:#18181B">{{ rb.title }}</div>
+              <sc-for list="{{ rb.notes }}" as="rn" hint-placeholder-count="2">
+                <div style="display:flex;gap:8px;font-size:14px;line-height:1.45;color:#3A3A3A"><span style="color:#B5B5B9">—</span><span style="white-space:pre-wrap;word-break:break-word">{{ rn.t }}</span></div>
+              </sc-for>
+            </div>
           </sc-for>
           <sc-if value="{{ rp.noNotes }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:14px;color:#8E8E93">No book notes that week.</div>
@@ -798,20 +800,24 @@ input,textarea,button{font-family:inherit}
         <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8E8E93">{{ recapRange }}</div>
         <div style="font-size:22px;font-weight:500;letter-spacing:-0.01em;margin-top:6px">Your Saturday reading recap</div>
       </div>
+      <div style="display:flex;flex-direction:column;gap:14px;max-height:60vh;overflow-y:auto">
       <sc-for list="{{ recapPeople }}" as="rq" hint-placeholder-count="2">
         <div style="display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid #EEEDE8">
           <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#6E6E73"><span style="width:20px;height:20px;border-radius:50%;background:{{ rq.color }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600">{{ rq.initial }}</span><span style="color:#18181B;font-weight:500">{{ rq.name }}</span><span>{{ rq.meta }}</span></div>
-          <sc-if value="{{ rq.hasSummary }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:16px;line-height:1.55;color:#1E1E1E">{{ rq.summary }}</p>
-          </sc-if>
-          <sc-for list="{{ rq.takeaways }}" as="tq" hint-placeholder-count="3">
-            <div style="display:flex;gap:8px;font-size:14px;line-height:1.45;color:#3A3A3A"><span style="color:#B5B5B9">—</span><span>{{ tq.t }}</span></div>
+          <sc-for list="{{ rq.books }}" as="qb" hint-placeholder-count="1">
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="font-family:'Source Serif 4',Georgia,serif;font-size:15px;font-weight:600;color:#18181B">{{ qb.title }}</div>
+              <sc-for list="{{ qb.notes }}" as="qn" hint-placeholder-count="2">
+                <div style="display:flex;gap:8px;font-size:14px;line-height:1.45;color:#3A3A3A"><span style="color:#B5B5B9">—</span><span style="white-space:pre-wrap;word-break:break-word">{{ qn.t }}</span></div>
+              </sc-for>
+            </div>
           </sc-for>
           <sc-if value="{{ rq.noNotes }}" hint-placeholder-val="{{ false }}">
             <div style="font-size:14px;color:#8E8E93">No book notes that week.</div>
           </sc-if>
         </div>
       </sc-for>
+      </div>
       <button onClick="{{ closeModal }}" style="background:#18181B;color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:500;cursor:pointer">Got it</button>
     </sc-if>
 
@@ -852,7 +858,18 @@ const P = ['James', 'Maxwell'];
 const COL = { James: '#4659D6', Maxwell: '#A8794A' };
 const RED = '#D92D20', INK = '#18181B', MUTED = '#6E6E73', TRACK = '#ECEBE6';
 const KEY = 'jm-lodge-v3', MEKEY = 'jm-ledger-me', JOINKEY = 'jm-lodge-joined', RECAPKEY = 'jm-lodge-recap-seen';
-const RECAP_API = '/api/weekly-summary';
+// Saturday reading recap: each person's book notes from the most recent closed week (Sun–Sat, closes Sat 5:00 PM ET).
+function recapFor(d, nowMs) {
+  const t = et(new Date(nowMs)), sun = add(t.iso, -t.wd);
+  const week = t.wd === 6 && t.h >= 17 ? sun : add(sun, -7), end = add(week, 6);
+  const people = P.map(p => {
+    const books = d.books.filter(b => b.person === p)
+      .map(b => ({ title: b.title, notes: (b.notes || []).filter(n => n.date >= week && n.date <= end).sort((a, c) => (a.createdAt || 0) - (c.createdAt || 0)) }))
+      .filter(b => b.notes.length);
+    return { name: p, books, count: books.reduce((s2, b) => s2 + b.notes.length, 0) };
+  });
+  return { week, end, people, any: people.some(x => x.count > 0) };
+}
 const TARGET = Date.parse('2036-01-01T00:00:00-05:00');
 // Shared database: Upstash Redis through Vercel Storage, reached via the api/items.js function on the same site.
 const DB = '/api/items';
@@ -914,32 +931,21 @@ class Component extends DCLogic {
   state = { now: Date.now(), me: (() => { try { return localStorage.getItem(MEKEY); } catch (e) { return null; } })(), data: load(), page: 'home', postId: null, cat: 'All', chTab: 'Open', noteTab: 'All', modal: null, f: {}, ed: null, prevPage: 'edu' };
 
   componentDidMount() {
-    this.timer = setInterval(() => { this.setState({ now: Date.now() }); if (this.pendingRecapPop) this.maybePopRecap(); }, 1000);
-    this.loadRecap(0); this.recapAt = Date.now();
-    window.addEventListener('focus', this.onFocusRecap = () => { if (Date.now() - this.recapAt > 10 * 60 * 1000) { this.recapAt = Date.now(); this.loadRecap(0); } });
+    this.timer = setInterval(() => { this.setState({ now: Date.now() }); this.maybePopRecap(); }, 1000);
     // Check for the other person's changes every 10 s, but only while the page is on screen (keeps storage usage tiny).
     if (DB) { this.pull(true); this.poll = setInterval(() => { if (typeof document === 'undefined' || document.visibilityState === 'visible') this.pull(false); }, 10000); window.addEventListener('focus', this.onFocus = () => this.pull(false)); }
   }
-  // Saturday reading recap: written on the server once the week closes (Sat 5 PM ET). Pops up once per device per week.
-  async loadRecap(tries) {
-    try {
-      const r = await fetch(RECAP_API, { cache: 'no-store' }); const j = await r.json();
-      if (j.status === 'ready') {
-        this.setState({ recap: j });
-        const anyNotes = Object.values(j.people || {}).some(x => x.noteCount > 0);
-        let seen = null; try { seen = localStorage.getItem(RECAPKEY); } catch (e) {}
-        if (anyNotes && seen !== j.week) this.pendingRecapPop = j.week;
-        this.maybePopRecap();
-      } else if (j.status === 'pending' && tries < 6) this.recapRetry = setTimeout(() => this.loadRecap(tries + 1), 20000);
-    } catch (e) {}
-  }
+  // Pop the recap up once per device per week, on Home, once someone has chosen who they are.
   maybePopRecap() {
     const s = this.state;
-    if (!this.pendingRecapPop || !s.me || s.modal || s.page !== 'home') return;
-    try { localStorage.setItem(RECAPKEY, this.pendingRecapPop); } catch (e) {}
-    this.pendingRecapPop = null; this.setState({ modal: 'recap' });
+    if (!s.me || s.modal || s.page !== 'home') return;
+    const rc = recapFor(s.data, s.now); if (!rc.any) return;
+    let seen = null; try { seen = localStorage.getItem(RECAPKEY); } catch (e) {}
+    if (seen === rc.week) return;
+    try { localStorage.setItem(RECAPKEY, rc.week); } catch (e) {}
+    this.setState({ modal: 'recap' });
   }
-  componentWillUnmount() { clearTimeout(this.recapRetry); if (this.onFocusRecap) window.removeEventListener('focus', this.onFocusRecap); clearInterval(this.timer); clearInterval(this.poll); if (this.onFocus) window.removeEventListener('focus', this.onFocus); }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.poll); if (this.onFocus) window.removeEventListener('focus', this.onFocus); }
   async pull(first) {
     if (this.pending) return;
     try {
@@ -1179,6 +1185,8 @@ class Component extends DCLogic {
     const noteValid = !!(f.text || '').trim();
     const openNote = kind => this.setState({ modal: 'note', f: { nkind: kind, text: '', source: '', ncolor: kind === 'quote' ? 'blue' : 'yellow' } });
 
+    const recap = recapFor(d, s.now);
+
     // thoughts board
     const allNotes = (d.thoughts || []).slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     const noteFilter = { All: () => true, Quotes: x => x.kind === 'quote', 'Deep thoughts': x => x.kind === 'thought' };
@@ -1208,11 +1216,11 @@ class Component extends DCLogic {
       nav: [['home', 'Home'], ['fitness', 'Fitness'], ['library', 'The Library'], ['edu', 'Education'], ['thoughts', 'Thoughts'], ['challenges', 'Challenges']].map(([k, l]) => {
         const on = s.page === k || (k === 'edu' && (s.page === 'post' || s.page === 'editor')) || (k === 'library' && s.page === 'book');
         return { label: l, color: on ? INK : MUTED, border: on ? INK : 'transparent', onClick: () => this.go(k) }; }),
-      isHome: s.page === 'home', isFitness: s.page === 'fitness', isLibrary: s.page === 'library', isEdu: s.page === 'edu', isPost: s.page === 'post' && !!pPost, isEditor: s.page === 'editor', isChallenges: s.page === 'challenges', hasRecap: !!s.recap && Object.values(s.recap.people || {}).some(x => x.noteCount > 0), recapRange: s.recap ? `${fmt(s.recap.week)} – ${fmt(s.recap.end, { year: 'numeric' })}` : '',
-      recapPeople: s.recap ? P.map(p => { const x = (s.recap.people || {})[p] || { noteCount: 0 }, n = x.noteCount || 0;
-        return { name: p, initial: p[0], color: COL[p], hasSummary: !!x.summary, summary: x.summary || '', takeaways: n ? (x.takeaways || []).map(t2 => ({ t: t2 })) : [], noNotes: !n,
-          meta: n ? `· ${n} note${n === 1 ? '' : 's'}${(x.books || []).length ? ' · ' + x.books.join(', ') : ''}` : '' }; }) : [],
-      mRecap: s.modal === 'recap' && !!s.recap, showCancel: s.modal !== 'recap',
+      isHome: s.page === 'home', isFitness: s.page === 'fitness', isLibrary: s.page === 'library', isEdu: s.page === 'edu', isPost: s.page === 'post' && !!pPost, isEditor: s.page === 'editor', isChallenges: s.page === 'challenges', hasRecap: recap.any, recapRange: `${fmt(recap.week)} – ${fmt(recap.end, { year: 'numeric' })}`,
+      recapPeople: recap.people.map(x => ({ name: x.name, initial: x.name[0], color: COL[x.name], noNotes: !x.count,
+        meta: x.count ? `· ${x.count} note${x.count === 1 ? '' : 's'}` : '',
+        books: x.books.map(b => ({ title: b.title, notes: b.notes.map(n2 => ({ t: n2.text })) })) })),
+      mRecap: s.modal === 'recap' && recap.any, showCancel: s.modal !== 'recap',
       isThoughts: s.page === 'thoughts', isBook: s.page === 'book' && !!bk, bv, goLibrary: () => this.go('library'),
       bnote: s.bnote || '', onBnote: e => this.setState({ bnote: e.target.value }), bnoteOpacity: (s.bnote || '').trim() ? 1 : 0.4,
       addBnote: () => { const t2 = (s.bnote || '').trim(); if (!t2 || !bkMine) return; this.upd(dd => { const x = dd.books.find(y => y.id === bk.id); x.notes = x.notes || []; x.notes.push({ id: uid(), text: t2, date: today, createdAt: Date.now() }); }); this.setState({ bnote: '' }); },
