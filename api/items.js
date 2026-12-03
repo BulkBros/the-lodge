@@ -6,7 +6,7 @@
 
 const { redis, connected, allItems, ITEMS } = require('../lib/redis');
 
-const KINDS = ['checkins', 'books', 'posts', 'challenges', 'thoughts', 'days', 'categories'];
+const KINDS = ['checkins', 'books', 'posts', 'challenges', 'thoughts', 'drafts', 'days', 'categories'];
 const MAX_ITEM = 200000; // characters per item, far above anything the page writes
 
 const validItem = x => x && typeof x.id === 'string' && x.id.length > 0 && x.id.length <= 200 && KINDS.includes(x.kind) && x.data && typeof x.data === 'object';

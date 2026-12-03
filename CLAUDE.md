@@ -19,6 +19,8 @@ Private accountability dashboard for James and Maxwell. Static site deployed on 
 - Collections: checkins, books, posts, challenges, thoughts, days, categories.
 - Books: status `finished` | `reading` | `past`. `past` (Read before) never counts toward the 12; optional `year`. Each book can carry `notes: [{id, text, date, createdAt}]` (owner-only edits), shown on the `book` page.
 - Saturday reading recap (`recapFor()` in the page, no server, no AI by James's choice): each person's book notes dated in the most recent closed week (Sun–Sat, closes Sat 5 PM ET), grouped by book. Home card + once-per-device pop-up (`jm-lodge-recap-seen`); hidden when nobody wrote notes.
+- Drafts (`drafts` collection, synced, shown only to the author): `{id, person, type: 'post'|'booknote'|'thought', ...fields, date, updatedAt}`. `autoSave()` runs on "Save for later", on every `go()` page change (pass `noSave` = true after publishing), on closing the sticky-note modal, and every 20 s. Book-note draft id is `booknote-<person>-<bookId>`. Publishing/adding removes the draft inside the same `upd()`.
+- Notifications: header bell shows the other person's blog posts; unread = posted after `jm-lodge-notif-seen:<me>` (per device, default 7 days back). A toast pops once per new post (`jm-lodge-notif-toasted:<me>`), skipped while writing.
 - Thoughts: sticky notes `{id, person, kind: 'quote'|'thought', text, source, color, date, createdAt}`.
 - First connect on a device merges its local-only items into the shared table (it never overwrites them).
 - Phone: `data-hide-sm` attribute hides an element under 600px (rule in the `<helmet>` style block).
