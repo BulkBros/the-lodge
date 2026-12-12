@@ -22,7 +22,7 @@ input,textarea,button{font-family:inherit}
 @media (max-width:600px){[data-hide-sm]{display:none !important}}
 </style>
 </helmet>
-<div style="min-height:100vh;background:#F5F5F2">
+<div style="min-height:100vh;background:{{ hd.pageBg }}">
 
 <sc-if value="{{ needWho }}" hint-placeholder-val="{{ false }}">
 <div style="position:fixed;inset:0;z-index:100;background:#F5F5F2;display:flex;align-items:center;justify-content:center;padding:24px">
@@ -42,33 +42,33 @@ input,textarea,button{font-family:inherit}
 </div>
 </sc-if>
 
-<header style="position:sticky;top:0;z-index:20;background:rgba(245,245,242,0.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #E7E6E1">
+<header style="position:sticky;top:0;z-index:20;background:{{ hd.bg }};backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid {{ hd.border }}">
   <div style="position:relative;max-width:1180px;margin:0 auto;padding:14px 20px 0;display:flex;flex-direction:column;gap:8px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-      <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;cursor:pointer;color:#18181B">
-        <span style="width:30px;height:30px;border-radius:9px;background:#18181B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;letter-spacing:-0.02em">J&amp;M</span>
+      <button onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;background:none;border:none;padding:0;cursor:pointer;color:{{ hd.ink }}">
+        <span style="width:30px;height:30px;border-radius:9px;background:{{ hd.logoBg }};color:{{ hd.logoFg }};display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;letter-spacing:-0.02em">J&amp;M</span>
         <span data-hide-sm="1" style="font-size:16px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap">The Lodge</span>
       </button>
       <div style="display:flex;align-items:center;gap:8px;min-width:0">
         <span title="{{ syncTip }}" style="display:flex;align-items:center;gap:6px;font-size:12px;color:{{ syncColor }};white-space:nowrap"><span style="width:7px;height:7px;border-radius:50%;background:{{ syncColor }}"></span><span data-hide-sm="1">{{ syncText }}</span></span>
         <sc-if value="{{ hasMe }}" hint-placeholder-val="{{ true }}">
-          <button onClick="{{ toggleNotif }}" title="Notifications" style="position:relative;width:34px;height:34px;flex:none;border-radius:50%;background:{{ bellBg }};border:1px solid #E1E0DA;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;color:#18181B" style-hover="border-color:#18181B">
+          <button onClick="{{ toggleNotif }}" title="Notifications" style="position:relative;width:34px;height:34px;flex:none;border-radius:50%;background:{{ bellBg }};border:1px solid {{ hd.btnBorder }};cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;color:{{ hd.ink }}" style-hover="border-color:{{ hd.ink }}">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
             <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}">
               <span style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#4659D6;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid #F5F5F2">{{ unreadCount }}</span>
             </sc-if>
           </button>
         </sc-if>
-        <button onClick="{{ onSwitch }}" title="Switch person" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E1E0DA;border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;font-size:13px;color:#18181B">
+        <button onClick="{{ onSwitch }}" title="Switch person" style="display:flex;align-items:center;gap:8px;background:{{ hd.btnBg }};border:1px solid {{ hd.btnBorder }};border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;font-size:13px;color:{{ hd.ink }}">
           <span style="width:24px;height:24px;border-radius:50%;background:{{ meColor }};color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500">{{ meInitial }}</span>
           <span>{{ meName }}</span>
         </button>
-        <button onClick="{{ onCheckin }}" style="background:#18181B;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background:#000"><span data-hide-sm="1">Saturday </span>Check-In</button>
+        <button onClick="{{ onCheckin }}" style="background:{{ hd.ctaBg }};color:{{ hd.ctaFg }};border:none;border-radius:10px;padding:9px 14px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap" style-hover="background:{{ hd.ctaHover }}"><span data-hide-sm="1">Saturday </span>Check-In</button>
       </div>
     </div>
     <nav style="display:flex;gap:2px;overflow-x:auto;margin:0 -10px;scrollbar-width:none">
       <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
-        <button onClick="{{ n.onClick }}" style="background:none;border:none;border-bottom:2px solid {{ n.border }};padding:10px 10px 12px;font-size:14px;font-weight:500;color:{{ n.color }};cursor:pointer;white-space:nowrap" style-hover="color:#18181B">{{ n.label }}</button>
+        <button onClick="{{ n.onClick }}" style="background:none;border:none;border-bottom:2px solid {{ n.border }};padding:10px 10px 12px;font-size:14px;font-weight:500;color:{{ n.color }};cursor:pointer;white-space:nowrap" style-hover="color:{{ hd.ink }}">{{ n.label }}</button>
       </sc-for>
     </nav>
     <sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
@@ -750,6 +750,290 @@ input,textarea,button{font-family:inherit}
   </div>
 </div>
 </sc-if>
+
+<sc-if value="{{ isCadence }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Daily Cadence" style="display:flex;flex-direction:column;gap:16px;color:#ECE9E4;color-scheme:dark">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px">
+    <div>
+      <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#86C5F0">{{ cz.kicker }}</div>
+      <h1 style="margin:6px 0 0;font-size:30px;font-weight:500;letter-spacing:-0.02em">Daily Cadence</h1>
+      <p style="margin:6px 0 0;color:#8E9CA9;font-size:14px">Dec 13 – Jan 30 · 168 lb by Jan 30, on the way to 175 by April 10</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px">
+    <sc-for list="{{ cz.tiles }}" as="t" hint-placeholder-count="5">
+      <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0">
+        <span style="font-size:12px;color:#8E9CA9">{{ t.label }}</span>
+        <span style="display:flex;align-items:baseline;gap:5px;white-space:nowrap"><span style="font-size:30px;font-weight:500;letter-spacing:-0.03em;line-height:1.1;font-variant-numeric:tabular-nums;color:{{ t.color }}">{{ t.value }}</span><span style="font-size:13px;color:#8E9CA9">{{ t.suffix }}</span></span>
+        <span style="font-size:12px;color:#8E9CA9;line-height:1.4">{{ t.sub }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;align-items:start">
+    <section data-screen-label="Checklist" style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <span style="font-size:17px;font-weight:500">{{ cz.tv.title }}</span>
+          <span style="font-size:13px;color:#8E9CA9">{{ cz.tv.date }}</span>
+          <sc-if value="{{ cz.tv.isOther }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ cz.tv.back }}" style="background:none;border:none;padding:0;font-size:13px;color:#86C5F0;cursor:pointer">Back to today</button>
+          </sc-if>
+        </div>
+        <span style="font-size:13px;color:#8E9CA9;font-variant-numeric:tabular-nums">{{ cz.tv.score }} <span style="color:{{ cz.tv.pctColor }};font-weight:500;margin-left:4px">{{ cz.tv.pct }}</span></span>
+      </div>
+      <sc-if value="{{ cz.tv.sabbath }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:22px 4px;font-size:15px;color:#8E9CA9;line-height:1.5">Sabbath. No phone, no training, nothing to log. Sundays aren’t scored and never break the streak.</div>
+      </sc-if>
+      <sc-if value="{{ cz.tv.locked }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:4px 2px 0;font-size:14px;color:#8E9CA9">{{ cz.tv.lockedText }}</div>
+      </sc-if>
+      <sc-if value="{{ cz.tv.active }}" hint-placeholder-val="{{ true }}">
+        <div style="height:4px;border-radius:2px;background:rgba(170,205,230,0.10);overflow:hidden"><div style="height:100%;width:{{ cz.tv.bar }};background:{{ cz.tv.barBg }};border-radius:2px;transition:width .25s"></div></div>
+        <label style="display:flex;align-items:center;gap:12px">
+          <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Morning weight</span><span style="font-size:12px;color:#8E9CA9">{{ cz.tv.target }}</span></span>
+          <span style="position:relative;width:132px;flex:none">
+            <input type="text" inputmode="decimal" placeholder="164.0" value="{{ cz.tv.weight.v }}" onChange="{{ cz.tv.weight.on }}" style="width:100%;padding:10px 34px 10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;outline:none" style-focus="border-color:#86C5F0"></input>
+            <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:#8E9CA9">lb</span>
+          </span>
+        </label>
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ cz.tv.habits }}" as="h" hint-placeholder-count="14">
+            <button onClick="{{ h.onClick }}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(170,205,230,0.08);padding:11px 4px;cursor:pointer;color:#ECE9E4;border-radius:0" style-hover="background:rgba(134,197,240,0.05)">
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">{{ h.label }}</span><span style="font-size:12px;color:#8E9CA9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ h.hint }}</span></span>
+              <span style="width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid {{ h.border }};background:{{ h.bg }};color:#0B1117;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:background .15s">{{ h.mark }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <sc-if value="{{ cz.tv.restNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:12px;color:#5A6976;padding:0 4px">{{ cz.tv.restNote }}</div>
+        </sc-if>
+        <sc-if value="{{ cz.tv.showPayback }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ cz.tv.payback.onClick }}" style="display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(240,138,128,0.08);border:1px solid rgba(240,138,128,0.25);border-radius:12px;padding:12px 14px;cursor:pointer;color:#ECE9E4">
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Payback done</span><span style="font-size:12px;color:#8E9CA9">{{ cz.tv.paybackHint }}</span></span>
+            <span style="width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid {{ cz.tv.payback.border }};background:{{ cz.tv.payback.bg }};color:#0B1117;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ cz.tv.payback.mark }}</span>
+          </button>
+        </sc-if>
+        <textarea value="{{ cz.tv.notes.v }}" onChange="{{ cz.tv.notes.on }}" rows="2" placeholder="Notes for the day" style="width:100%;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;line-height:1.45;outline:none;resize:vertical" style-focus="border-color:#86C5F0"></textarea>
+      </sc-if>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <section data-screen-label="Weight trend" style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:18px 18px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <span style="font-size:14px;font-weight:500">Weight vs target</span>
+          <span style="font-size:13px;color:#ECE9E4;font-variant-numeric:tabular-nums">{{ cz.chart.head }} <span style="color:{{ cz.chart.subColor }};margin-left:4px">{{ cz.chart.sub }}</span></span>
+        </div>
+        <div style="position:relative;margin-top:10px">
+        <svg viewBox="0 0 640 250" style="width:100%;display:block;overflow:visible">
+          <sc-for list="{{ cz.chart.grid }}" as="g" hint-placeholder-count="6">
+            <line x1="44" x2="572" y1="{{ g.y }}" y2="{{ g.y }}" stroke="rgba(170,205,230,0.08)" stroke-width="1"></line>
+          </sc-for>
+          <sc-if value="{{ cz.chart.showToday }}" hint-placeholder-val="{{ false }}">
+            <line x1="{{ cz.chart.todayX }}" x2="{{ cz.chart.todayX }}" y1="12" y2="214" stroke="rgba(170,205,230,0.18)" stroke-width="1"></line>
+          </sc-if>
+          <path d="{{ cz.chart.targetD }}" stroke="#8E9CA9" stroke-width="2" stroke-dasharray="7 6" fill="none"></path>
+          <path d="{{ cz.chart.avgD }}" stroke="#86C5F0" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"></path>
+          <sc-for list="{{ cz.chart.dots }}" as="dt" hint-placeholder-count="0">
+            <g><circle cx="{{ dt.cx }}" cy="{{ dt.cy }}" r="5" fill="#86C5F0" stroke="#141D26" stroke-width="2"></circle><circle cx="{{ dt.cx }}" cy="{{ dt.cy }}" r="12" fill="transparent"><title>{{ dt.tip }}</title></circle></g>
+          </sc-for>
+        </svg>
+          <sc-for list="{{ cz.chart.grid }}" as="g" hint-placeholder-count="6">
+            <span style="position:absolute;left:0;width:5.6%;text-align:right;top:{{ g.top }};transform:translateY(-50%);font-size:11px;color:#6B7A87;font-variant-numeric:tabular-nums;pointer-events:none">{{ g.label }}</span>
+          </sc-for>
+          <span style="position:absolute;left:{{ cz.chart.targetLeft }};top:{{ cz.chart.targetTop }};transform:translateY(-50%);font-size:11px;color:#8E9CA9;pointer-events:none">Target</span>
+          <sc-for list="{{ cz.chart.xl }}" as="xl" hint-placeholder-count="4">
+            <span style="position:absolute;left:{{ xl.left }};top:100%;transform:translate({{ xl.tx }},2px);font-size:11px;color:#6B7A87;white-space:nowrap;pointer-events:none">{{ xl.label }}</span>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:#8E9CA9;margin-top:28px">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#86C5F0"></span>Weigh-ins</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:2px;border-radius:1px;background:#86C5F0"></span>7-day average</span>
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;border-top:1.5px dashed #8E9CA9"></span>Target, 164 → 168 lb</span>
+        </div>
+      </section>
+
+      <section data-screen-label="Rocks" style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:18px 18px 6px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+          <span style="font-size:14px;font-weight:500">Rocks</span>
+          <span style="font-size:12px;color:#8E9CA9">{{ cz.rocksDue }}</span>
+        </div>
+        <sc-for list="{{ cz.rocks }}" as="rk" hint-placeholder-count="3">
+          <div style="padding:13px 0;border-bottom:1px solid rgba(170,205,230,0.08);display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>{{ rk.title }}</span><span style="color:#8E9CA9;white-space:nowrap;font-variant-numeric:tabular-nums">{{ rk.value }}</span></div>
+            <div style="height:6px;border-radius:3px;background:rgba(170,205,230,0.10);overflow:hidden"><div style="height:100%;width:{{ rk.bar }};background:{{ rk.barBg }};border-radius:3px"></div></div>
+          </div>
+        </sc-for>
+        <div style="font-size:12px;color:#5A6976;padding:10px 0">Numbers come from your latest Saturday check-in.</div>
+      </section>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:rgba(170,205,230,0.06);border:1px solid rgba(170,205,230,0.08);border-radius:12px;padding:4px;margin-top:6px">
+    <sc-for list="{{ cz.tabs }}" as="tb" hint-placeholder-count="7">
+      <button onClick="{{ tb.onClick }}" style="flex:none;border:1px solid {{ tb.border }};border-radius:9px;padding:8px 13px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;background:{{ tb.bg }};color:{{ tb.fg }}" style-hover="color:#ECE9E4">{{ tb.label }}</button>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ cz.isLog }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;color:#8E9CA9">Tap a day to open it in the checklist above. Under 80% shows in red and owes one extra Hyrox circuit.</div>
+      <sc-for list="{{ cz.logWeeks }}" as="lw" hint-placeholder-count="2">
+        <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:6px 8px">
+          <div style="display:flex;justify-content:space-between;padding:10px 10px 6px;font-size:13px"><span style="font-weight:500">{{ lw.label }}</span><span style="color:#8E9CA9">{{ lw.pct }}</span></div>
+          <sc-for list="{{ lw.days }}" as="dd" hint-placeholder-count="7">
+            <button onClick="{{ dd.onClick }}" style="display:grid;grid-template-columns:78px 1fr 48px 44px;align-items:center;gap:8px;width:100%;text-align:left;background:{{ dd.bg }};border:none;border-top:1px solid rgba(170,205,230,0.06);border-radius:8px;padding:10px;cursor:{{ dd.cursor }};color:#ECE9E4;opacity:{{ dd.opacity }}" style-hover="background:rgba(134,197,240,0.06)">
+              <span style="font-size:14px;white-space:nowrap"><span style="color:#8E9CA9;display:inline-block;width:32px">{{ dd.wd }}</span>{{ dd.date }}</span>
+              <span style="display:flex;align-items:center;gap:2px;min-width:0;flex-wrap:wrap">
+                <sc-if value="{{ dd.sabbath }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#5A6976">Rest</span></sc-if>
+                <sc-for list="{{ dd.dots }}" as="dot" hint-placeholder-count="14"><span style="width:6px;height:6px;border-radius:1.5px;background:{{ dot.bg }}"></span></sc-for>
+                <span style="font-size:12px;color:#8E9CA9;margin-left:6px">{{ dd.notes }} {{ dd.paid }}</span>
+              </span>
+              <span style="font-size:13px;color:#8E9CA9;text-align:right;font-variant-numeric:tabular-nums">{{ dd.weight }}</span>
+              <span style="font-size:13px;font-weight:500;text-align:right;color:{{ dd.scoreColor }};font-variant-numeric:tabular-nums">{{ dd.score }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isLifts }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px">
+          <label style="display:flex;flex-direction:column;gap:5px;grid-column:1 / -1"><span style="font-size:12px;color:#8E9CA9">Exercise</span>
+            <select value="{{ cz.lift.f.ex }}" onChange="{{ cz.lift.on.ex }}" style="width:100%;padding:10px 12px;background:#141D26;border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;outline:none">
+              <option value="">Choose a lift…</option>
+              <sc-for list="{{ cz.lift.exOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.v }}</option></sc-for>
+            </select></label>
+          <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;color:#8E9CA9">Date</span>
+            <input type="date" value="{{ cz.lift.f.date }}" onChange="{{ cz.lift.on.date }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;outline:none"></input></label>
+          <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;color:#8E9CA9">Sets</span>
+            <input type="text" inputmode="numeric" value="{{ cz.lift.f.sets }}" onChange="{{ cz.lift.on.sets }}" placeholder="4" style="width:100%;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+          <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;color:#8E9CA9">Reps</span>
+            <input type="text" inputmode="numeric" value="{{ cz.lift.f.reps }}" onChange="{{ cz.lift.on.reps }}" placeholder="12" style="width:100%;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+          <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;color:#8E9CA9">Weight (lb)</span>
+            <input type="text" inputmode="decimal" value="{{ cz.lift.f.wt }}" onChange="{{ cz.lift.on.wt }}" placeholder="Bodyweight" style="width:100%;padding:10px 12px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:10px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:13px;color:#8E9CA9">{{ cz.lift.hint }}</span>
+          <button onClick="{{ cz.lift.add }}" style="background:#ECE9E4;color:#0B1117;border:none;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;opacity:{{ cz.lift.opacity }}">Add lift</button>
+        </div>
+      </div>
+      <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:4px 16px">
+        <sc-for list="{{ cz.lift.rows }}" as="lr" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(170,205,230,0.08)">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:15px;font-weight:500">{{ lr.ex }}</span>
+              <span style="font-size:12px;color:#8E9CA9">{{ lr.date }} · <span style="color:#ECE9E4">{{ lr.now }}</span></span>
+              <span style="font-size:12px;color:#5A6976">{{ lr.last }}</span>
+            </div>
+            <span style="font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;background:{{ lr.vBg }};color:{{ lr.vFg }};white-space:nowrap">{{ lr.verdict }}</span>
+            <button onClick="{{ lr.onDelete }}" title="Delete entry" style="background:none;border:none;padding:2px 4px;font-size:16px;color:#5A6976;cursor:pointer" style-hover="color:#ECE9E4">×</button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ cz.lift.empty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:18px 0;font-size:14px;color:#8E9CA9">No lifts logged yet. Each entry is compared with your last one for the same lift.</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isPlan }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:14px;color:#8E9CA9;line-height:1.55">{{ cz.planNote }}</div>
+      <sc-for list="{{ cz.plan }}" as="pl" hint-placeholder-count="7">
+        <div style="background:rgba(20,29,38,0.78);border:1px solid {{ pl.border }};border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:16px;font-weight:500">{{ pl.day }}</span><span style="font-size:12px;color:#86C5F0">{{ pl.tag }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 24px">
+            <div><div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#5A6976">Morning lifts · 6:00</div><div style="margin-top:6px;font-size:14px;line-height:1.55;white-space:pre-line">{{ pl.am }}</div></div>
+            <div><div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#5A6976">Hyrox circuit · right after</div><div style="margin-top:6px;font-size:14px;line-height:1.55;white-space:pre-line">{{ pl.hy }}</div></div>
+            <div><div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#5A6976">Evening · 5:15–5:50</div><div style="margin-top:6px;font-size:14px;line-height:1.55;white-space:pre-line">{{ pl.pm }}</div></div>
+          </div>
+        </div>
+      </sc-for>
+      <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.55"><span style="font-weight:500">Recovery.</span> <span style="color:#8E9CA9">{{ cz.recovery }}</span></div>
+      <div style="font-size:13px;color:#8E9CA9">Lighter week Jan 11–16: same sessions, one set fewer on each lift.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isMeas }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;color:#8E9CA9">Change since your first entry. Weight on Saturdays fills in from your 7-day average.</div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ cz.measSum }}" as="ms" hint-placeholder-count="3">
+          <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:14px;padding:14px 16px"><div style="font-size:12px;color:#8E9CA9">{{ ms.label }}</div><div style="font-size:18px;font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums">{{ ms.value }}</div></div>
+        </sc-for>
+      </div>
+      <sc-for list="{{ cz.meas }}" as="mr" hint-placeholder-count="3">
+        <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+            <span style="font-size:14px;font-weight:500">{{ mr.label }}</span>
+            <button onClick="{{ mr.photos.onClick }}" style="display:flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;color:#8E9CA9;font-size:13px">3 photos taken <span style="width:22px;height:22px;border-radius:50%;border:1.5px solid {{ mr.photos.border }};background:{{ mr.photos.bg }};color:#0B1117;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">{{ mr.photos.mark }}</span></button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:8px">
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8E9CA9">Weight, 7-day avg</span>
+              <sc-if value="{{ mr.isSat }}" hint-placeholder-val="{{ true }}"><span style="padding:10px 0;font-size:15px;font-variant-numeric:tabular-nums">{{ mr.autoW }}</span></sc-if>
+              <sc-if value="{{ mr.isBase }}" hint-placeholder-val="{{ false }}"><input type="text" inputmode="decimal" placeholder="lb" value="{{ mr.w.v }}" onChange="{{ mr.w.on }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></sc-if></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8E9CA9">Left arm (in)</span><input type="text" inputmode="decimal" value="{{ mr.la.v }}" onChange="{{ mr.la.on }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8E9CA9">Right arm (in)</span><input type="text" inputmode="decimal" value="{{ mr.ra.v }}" onChange="{{ mr.ra.on }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8E9CA9">Chest (in)</span><input type="text" inputmode="decimal" value="{{ mr.chest.v }}" onChange="{{ mr.chest.on }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8E9CA9">Waist (in)</span><input type="text" inputmode="decimal" value="{{ mr.waist.v }}" onChange="{{ mr.waist.on }}" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isWeekly }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-size:13px;color:#8E9CA9">Every Saturday. Habits, weight and workouts owed fill in by themselves; the rocks update from what you enter here.</div>
+      <sc-for list="{{ cz.weeks }}" as="wc" hint-placeholder-count="2">
+        <div style="background:rgba(20,29,38,0.78);border:1px solid {{ wc.border }};border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;font-weight:500">{{ wc.title }}</span><span style="font-size:12px;color:#86C5F0">{{ wc.tag }}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:10px">
+            <sc-for list="{{ wc.stats }}" as="st" hint-placeholder-count="5">
+              <div><div style="font-size:11px;color:#8E9CA9">{{ st.label }}</div><div style="font-size:16px;font-weight:500;margin-top:3px;font-variant-numeric:tabular-nums;color:{{ st.color }}">{{ st.value }}</div></div>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 14px;padding-top:12px;border-top:1px solid rgba(170,205,230,0.08)">
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Valcrest paying clients</span><input type="text" inputmode="numeric" value="{{ wc.valcrest.v }}" onChange="{{ wc.valcrest.on }}" placeholder="0" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Teachly paying users</span><input type="text" inputmode="numeric" value="{{ wc.teachly.v }}" onChange="{{ wc.teachly.on }}" placeholder="0" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;outline:none" style-focus="border-color:#86C5F0"></input></label>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Mulch Bros training done</span>
+              <div style="display:flex;gap:6px"><sc-for list="{{ wc.training }}" as="yb" hint-placeholder-count="2"><button onClick="{{ yb.onClick }}" style="flex:1;padding:9px;border-radius:9px;border:1px solid {{ yb.border }};background:{{ yb.bg }};color:{{ yb.fg }};font-size:14px;font-weight:500;cursor:pointer">{{ yb.label }}</button></sc-for></div></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Personal finance check-in done</span>
+              <div style="display:flex;gap:6px"><sc-for list="{{ wc.finance }}" as="yb" hint-placeholder-count="2"><button onClick="{{ yb.onClick }}" style="flex:1;padding:9px;border-radius:9px;border:1px solid {{ yb.border }};background:{{ yb.bg }};color:{{ yb.fg }};font-size:14px;font-weight:500;cursor:pointer">{{ yb.label }}</button></sc-for></div></div>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Win this week</span><textarea value="{{ wc.win.v }}" onChange="{{ wc.win.on }}" rows="2" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;line-height:1.4;outline:none;resize:vertical" style-focus="border-color:#86C5F0"></textarea></label>
+            <label style="display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#8E9CA9">Focus next week</span><textarea value="{{ wc.focus.v }}" onChange="{{ wc.focus.on }}" rows="2" style="width:100%;padding:9px 10px;background:rgba(255,255,255,0.04);border:1px solid rgba(170,205,230,0.16);border-radius:9px;color:#ECE9E4;font-size:16px;line-height:1.4;outline:none;resize:vertical" style-focus="border-color:#86C5F0"></textarea></label>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isRocks }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ cz.rocks }}" as="rk" hint-placeholder-count="3">
+        <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-size:16px;font-weight:500">{{ rk.title }}</span><span style="font-size:12px;color:#8E9CA9">{{ cz.rocksDue }}</span></div>
+          <div style="display:flex;align-items:baseline;gap:10px"><span style="font-size:28px;font-weight:500;letter-spacing:-0.02em;font-variant-numeric:tabular-nums">{{ rk.pctText }}</span><span style="font-size:14px;color:#8E9CA9">{{ rk.value }}</span></div>
+          <div style="height:8px;border-radius:4px;background:rgba(170,205,230,0.10);overflow:hidden"><div style="height:100%;width:{{ rk.bar }};background:{{ rk.barBg }};border-radius:4px"></div></div>
+        </div>
+      </sc-for>
+      <div style="font-size:13px;color:#8E9CA9">Update these on the Weekly check-in each Saturday.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ cz.isRules }}" hint-placeholder-val="{{ false }}">
+    <div style="background:rgba(20,29,38,0.78);border:1px solid rgba(170,205,230,0.11);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:15px;font-weight:500">Schedule and rules</span><span style="font-size:12px;color:#8E9CA9">{{ cz.rulesHint }}</span></div>
+      <textarea value="{{ cz.rules.v }}" onChange="{{ cz.rules.on }}" style="width:100%;min-height:70vh;padding:14px;background:rgba(255,255,255,0.03);border:1px solid rgba(170,205,230,0.12);border-radius:12px;color:#ECE9E4;font-size:15px;line-height:1.6;outline:none;resize:vertical" style-focus="border-color:#86C5F0"></textarea>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
 </main>
 
 <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
@@ -943,7 +1227,7 @@ const TARGET = Date.parse('2036-01-01T00:00:00-05:00');
 // Shared database: Upstash Redis through Vercel Storage, reached via the api/items.js function on the same site.
 const DB = '/api/items';
 const DBH = { 'Content-Type': 'application/json' };
-const COLLS = ['checkins', 'books', 'posts', 'challenges', 'thoughts', 'drafts'];
+const COLLS = ['checkins', 'books', 'posts', 'challenges', 'thoughts', 'drafts', 'cadence'];
 const NOTE_COLORS = [['yellow', 'Yellow', '#FFF0A0'], ['pink', 'Pink', '#FFD3DF'], ['blue', 'Blue', '#CFE6FF'], ['green', 'Green', '#D3F2C8'], ['orange', 'Orange', '#FFDDB8']];
 const noteBg = k => (NOTE_COLORS.find(c => c[0] === k) || NOTE_COLORS[0])[2];
 function toItems(d) {
@@ -954,7 +1238,7 @@ function toItems(d) {
   return m;
 }
 function fromItems(rows) {
-  const d = { v: 3, checkins: [], books: [], posts: [], challenges: [], thoughts: [], drafts: [], categories: ['Finance', 'Home Service Marketing', 'Founders'], days: { James: [], Maxwell: [] }, log: {}, noSeedPosts: true };
+  const d = { v: 3, checkins: [], books: [], posts: [], challenges: [], thoughts: [], drafts: [], cadence: [], categories: ['Finance', 'Home Service Marketing', 'Founders'], days: { James: [], Maxwell: [] }, log: {}, noSeedPosts: true };
   rows.forEach(r => { if (COLLS.includes(r.kind)) d[r.kind].push(r.data); else if (r.kind === 'days') d.days[r.data.person] = r.data.list || []; else if (r.kind === 'categories') d.categories = r.data.list || d.categories; });
   return d;
 }
@@ -974,7 +1258,7 @@ const SP = [['#2F3B52', '#F3EFE6'], ['#6B4F3A', '#F3EFE6'], ['#3E5A4C', '#F3EFE6
 const hash = s => { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 
 function seed() {
-  return { v: 3, checkins: [], books: [], posts: [], thoughts: [], drafts: [], categories: ['Finance', 'Home Service Marketing', 'Founders'], challenges: [], days: { James: [], Maxwell: [] }, log: {}, noSeedPosts: true };
+  return { v: 3, checkins: [], books: [], posts: [], thoughts: [], drafts: [], cadence: [], categories: ['Finance', 'Home Service Marketing', 'Founders'], challenges: [], days: { James: [], Maxwell: [] }, log: {}, noSeedPosts: true };
 }
 function load() {
   let s = null;
@@ -982,6 +1266,7 @@ function load() {
   if (!s) s = seed();
   if (!s.thoughts) s.thoughts = [];
   if (!s.drafts) s.drafts = [];
+  if (!s.cadence) s.cadence = [];
   if (!s.noSeedPosts) { s.posts = (s.posts || []).filter(x => !/^p[1-9]$/.test(x.id)); (s.books || []).forEach(x => { if (x.postId && !s.posts.some(y => y.id === x.postId)) x.postId = null; }); s.noSeedPosts = true; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   if (!s.days) {
     const t = et(new Date()), cur = add(t.iso, -t.wd); s.days = { James: [], Maxwell: [] };
@@ -997,6 +1282,115 @@ const STATUS = {
   proposed: ['Proposed', '#F1F0EB', INK], in_progress: ['In progress', '#EEF0FB', '#3A47A8'], proof_submitted: ['Proof submitted', '#EEF0FB', '#3A47A8'],
   completed: ['Completed', '#F1F0EB', INK], failed: ['Failed', '#FEF3F2', RED], declined: ['Declined', '#F1F0EB', MUTED],
 };
+
+// ---- Daily Cadence: James's own 7-week tracker (replaces his Google Sheet of the same name). Never shown to Maxwell. ----
+// Stored in the `cadence` collection: day-<iso> {h:{habit:true}, w, notes, payback}, lift-<id>, meas-<base1|base2|sat>, week-<sat>, rules {text}.
+const CZ_OWNER = 'James', CZ0 = '2026-12-13', CZ1 = '2027-01-30', CZ_W0 = 164, CZ_W1 = 168, CZ_MIN = 0.8;
+const CZ_HABITS = [
+  ['am', 'AM lifts + Hyrox', '6:00–7:00 · the day’s lifts, then the Hyrox circuit'],
+  ['pm', 'PM session', '5:15–5:50 · arm volume'],
+  ['meals', '6 meals', 'All six, beef and chicken, none skipped'],
+  ['protein', '225 g protein', 'From meat'],
+  ['supps', 'Supplements', 'Creatine, D3 + K2, fish oil · magnesium at 8 PM'],
+  ['sweets', 'No sweets', 'The honey in your meal plan is fine'],
+  ['coffee', '1 coffee', 'With breakfast, none after'],
+  ['water', 'Water 100 oz', 'Five 20 oz bottles'],
+  ['walk', '20-min walk', 'After lunch'],
+  ['bed', 'Bed by 9', 'Screens off 8:30, lights out 9'],
+  ['recovery', 'Recovery', 'Massage gun, hot tub or leg compressors'],
+  ['deep', 'Deep work', '8:15–11:15 · CFI course'],
+  ['read', 'Read 1 hr', '8–9 PM · a paper book'],
+  ['family', 'Family time', '7:00–7:30 PM'],
+];
+const CZ_LIFTS = ['Cable curl', 'Close-grip push-up', 'Dumbbell Romanian deadlift', 'Hammer curl', 'Incline dumbbell curl', 'Incline dumbbell press', 'Kneeling single-arm cable pulldown', 'Lean-away dumbbell lateral raise', 'Leg curl', 'Leg extension', 'Leg press', 'Neutral-grip lat pulldown', 'Overhead cable triceps extension', 'Overhead dumbbell triceps extension', 'Preacher curl', 'Reverse cable fly', 'Reverse curl', 'Rope pushdown', 'Seated calf raise', 'Seated dumbbell shoulder press', 'Single-arm cable curl', 'Single-arm cable lateral raise', 'Skull crusher', 'Standing calf raise', 'Wide-grip pull-up', 'Wide-grip seated cable row', 'Wrist curl'];
+const CZ_HYROX = '3 rounds: 10 lat pulldowns, 10 Smith machine inverted rows, 6 pistol squats each leg, 10 hanging leg raises, 15 back extensions\nRounds 1 and 2 stop 1 to 2 short, round 3 to failure';
+const CZ_PLAN = [
+  ['Monday', 'Wide-grip pull-up: 4 sets, 1 rep short of failure, 3-sec lowering\nKneeling single-arm cable pulldown: 3 x 12 each arm\nIncline dumbbell curl: 4 x 10 to 12\nCable curl: 3 x 12 to 15', CZ_HYROX, 'Triceps\nRope pushdown: 4 x 15\nOverhead cable triceps extension: 3 x 12\nClose-grip push-up: 3 sets to failure'],
+  ['Tuesday', 'Seated dumbbell shoulder press: 4 x 8 to 10\nSingle-arm cable lateral raise: 4 x 12 to 15 each arm\nIncline dumbbell press: 3 x 10, 2 reps short of failure (your only chest lift)\nRope pushdown: 3 x 12', CZ_HYROX, 'Biceps and forearms\nCable curl: 4 x 15\nIncline dumbbell curl: 3 x 12\nHammer curl: 3 x 12\nWrist curl: 3 x 20'],
+  ['Wednesday', 'Leg press, feet low and close: 4 x 10 to 12\nLeg extension, 1-sec squeeze at the top: 4 x 15\nStanding calf raise, 2-sec pause at the bottom: 5 x 12 to 15', CZ_HYROX, 'Biceps and triceps\nCable curl and rope pushdown, back to back: 4 x 12 each\nPreacher curl: 3 x 12\nOverhead cable triceps extension: 3 x 12'],
+  ['Thursday', 'Wide-grip seated cable row: 4 x 10 to 12\nNeutral-grip lat pulldown: 3 x 10\nHammer curl: 4 x 10 to 12\nSingle-arm cable curl, facing away from the stack: 3 x 12 each arm', CZ_HYROX, 'Triceps and forearms\nRope pushdown: 4 x 15\nSkull crusher: 3 x 12\nReverse curl: 3 x 15\nWrist curl: 3 x 20'],
+  ['Friday', 'Lean-away dumbbell lateral raise: 4 x 12 each arm\nReverse cable fly: 3 x 15\nCable curl and rope pushdown, back to back: 4 x 12 each', 'Timed: 3 rounds with push-ups in place of inverted rows, round 3 to failure, then a 1-mile treadmill run\nWrite down your time and beat it next Friday', 'Rest'],
+  ['Saturday', 'Dumbbell Romanian deadlift: 4 x 10\nLeg curl: 4 x 12\nSeated calf raise: 5 x 15\nIncline dumbbell curl and overhead dumbbell triceps extension, back to back: 3 x 12 each', CZ_HYROX, 'Rest'],
+  ['Sunday', 'Rest (Sabbath)', 'Rest', 'Rest'],
+];
+const CZ_PLAN_NOTE = 'Mornings: 5 min on the bike or rower first. Rest 60 to 90 sec between sets, 2 min on pull-ups, presses and squats. Evenings are arm volume: rest about 45 sec and chase the pump. Once you hit the top of the rep range on every set, add 5 lb or one pin next time. Log the last set of each lift in the Lift log.';
+const CZ_RECOVERY = 'Massage gun 2 min on each trained muscle after the evening session. Hot tub 7:30 to 7:50 PM, right after family time. Leg compressors 20 to 30 min after dinner on Wed, Sat and Sun.';
+const CZ_RULES = `YOUR NUMBERS
+Start date: Dec 13, 2026
+End date: Jan 30, 2027
+Starting weight: 164.0 lb (your check-ins: 165 lb on Dec 7, 163.3 lb on Dec 8)
+Gain per week: 0.58 lb
+Jan 30 goal: 168.0 lb weekly average. Your plan's first build target, on the way to 175 by April 10.
+
+DAILY SCHEDULE
+5:30 Banana
+6:00–7:00 Morning lifts, then the Hyrox circuit (Mon–Sat)
+8:15–11:15 Deep work block, CFI course (Mon–Sat)
+12:00–1:30 CFI study, after lunch (weekdays)
+1:30–3:00 Teachly sprint through Dec 31, then Valcrest from Jan 1
+3:15–4:30 Meetings. The 4:30 meal stays where it is.
+5:15–5:50 Evening arm session (Mon–Thu)
+7:00–7:30 Family time: dishes, tidy the house, help your mom
+7:30–7:50 Hot tub
+7:50–8:00 Log the day
+8:00–9:00 Read, a paper book (Titan right now)
+8:30 Screens off · 9:00 Lights out
+
+THE 14 DAILY HABITS
+AM lifts + Hyrox: Monday to Saturday, 6:00 to 7:00, with a banana at 5:30. The day's lifts, then the full 3-round Hyrox circuit.
+PM session: Monday to Thursday, 5:15 to 5:50. Arm volume: biceps, triceps and some forearms.
+6 meals: All six meals, built on beef and chicken, none skipped. No protein shakes.
+225 g protein: From meat: 1 to 2 palms of beef at breakfast with sausage, 2 palms of beef or chicken at lunch and dinner, 1 palm at 4:30 and 8:00.
+Supplements: With breakfast: creatine 5 g (or 10 g split in two), vitamin D3 with K2, fish oil (about 2 g omega-3). Electrolytes during the morning workout. Magnesium glycinate at 8 PM. Check this stack with your doctor before you start.
+No sweets: None: candy, desserts, sweet drinks. The honey in your meal plan is fine.
+1 coffee: One cup, with breakfast. None after that.
+Water 100 oz: Five 20 oz bottles through the day.
+20-min walk: After lunch.
+Bed by 9: Screens off at 8:30, eye mask and earplugs in, lights out at 9.
+Recovery: Massage gun, hot tub or compressors, as on the Workouts page.
+Deep work: Your morning deep work block, 8:15 to 11:15, Monday to Saturday.
+Read 1 hr: 8 to 9 PM, Monday to Saturday, a paper book.
+Family time: 7:00 to 7:30 PM, Monday to Saturday.
+
+RULES
+Minimum day: score 80% or more. Finish a day under 80% and you owe a payback: one extra 3-round Hyrox circuit on your next training day. Tick Payback done that day.
+Perfect day: every habit done. The streak counts perfect days in a row.
+Rest days: Friday and Saturday evenings are rest, so the PM session isn't counted those days.
+Weigh-in: Every morning after the bathroom, before water or food. The chart goes by your 7-day average, so one odd day doesn't matter.
+Logging: Tick the day from 7:50 to 8:00 each night, after the hot tub and before reading.
+Meal prep: Saturday afternoon and Wednesday night: cook beef, chicken, potatoes and quinoa.
+Saturday check-in: Fill in the Weekly check-in (rocks numbers, personal finance check-in, your win, next week's focus) and Measurements, and take your 3 photos.
+Lighter week: Jan 11 to 16: same sessions, one set fewer on each lift. Every habit stays the same.
+Sabbath: Every Sunday: no phone, no training, nothing to log. Sundays don't count toward your score or streak, and never owe a payback.`;
+// Frosty cabin night: one accent (ice blue), warm off-white text.
+const CZ_T = { bg: '#0B1117', card: 'rgba(20,29,38,0.78)', cardHi: 'rgba(28,40,52,0.9)', border: 'rgba(170,205,230,0.11)', line: 'rgba(170,205,230,0.08)', ink: '#ECE9E4', muted: '#8E9CA9', faint: '#5A6976',
+  accent: '#86C5F0', accentInk: '#0B1117', accentSoft: 'rgba(134,197,240,0.13)', red: '#F08A80', redSoft: 'rgba(240,138,128,0.12)', field: 'rgba(255,255,255,0.04)', fieldBorder: 'rgba(170,205,230,0.16)', track: 'rgba(170,205,230,0.10)' };
+const czDow = iso => new Date(iso + 'T12:00:00Z').getUTCDay();
+const CZ_DAYS = (() => { const a = []; for (let x = CZ0; x <= CZ1; x = add(x, 1)) a.push(x); return a; })();
+const CZ_SATS = CZ_DAYS.filter(x => czDow(x) === 6);
+const czHabitsFor = iso => (czDow(iso) === 0 ? [] : CZ_HABITS.filter(h => h[0] !== 'pm' || czDow(iso) <= 4));
+const czTarget = iso => CZ_W0 + (CZ_W1 - CZ_W0) * ((Date.parse(iso) - Date.parse(CZ0)) / 864e5) / (CZ_DAYS.length - 1);
+const czNum = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+function czModel(d, today) {
+  const recs = {}; (d.cadence || []).forEach(r => { recs[r.id] = r; });
+  const day = iso => recs['day-' + iso] || {};
+  const sc = iso => { const hs = czHabitsFor(iso), h = day(iso).h || {}, done = hs.filter(x => h[x[0]]).length;
+    return { done, out: hs.length, pct: hs.length ? done / hs.length : 0, perfect: hs.length > 0 && done === hs.length }; };
+  const wts = {}; CZ_DAYS.forEach(iso => { const v = czNum(day(iso).w); if (v && v > 60 && v < 500) wts[iso] = v; });
+  const avg7 = iso => { const v = []; for (let i = 0; i < 7; i++) { const x = wts[add(iso, -i)]; if (x) v.push(x); } return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  // Workouts owed: a finished day under the 80% minimum adds one; ticking Payback done pays one back.
+  const owedAfter = {}; let bal = 0;
+  CZ_DAYS.forEach(iso => { if (iso > today) return; if (day(iso).payback) bal = Math.max(0, bal - 1); if (iso < today && czDow(iso) !== 0 && sc(iso).pct < CZ_MIN) bal++; owedAfter[iso] = bal; });
+  // Perfect-day streak: Sundays are skipped; today only counts once it's perfect.
+  const scored = CZ_DAYS.filter(iso => iso <= today && czDow(iso) !== 0);
+  let streak = 0; for (let i = scored.length - 1; i >= 0; i--) { const iso = scored[i]; if (sc(iso).perfect) streak++; else if (iso === today) continue; else break; }
+  let best = 0, run = 0; scored.forEach(iso => { if (sc(iso).perfect) { run++; best = Math.max(best, run); } else if (iso !== today) run = 0; });
+  const week = sun => { const ds = [0, 1, 2, 3, 4, 5, 6].map(i => add(sun, i)), live = ds.filter(x => x <= today && x >= CZ0 && x <= CZ1 && czDow(x) !== 0);
+    const done = live.reduce((a, x) => a + sc(x).done, 0), out = live.reduce((a, x) => a + sc(x).out, 0), ws = ds.map(x => wts[x]).filter(Boolean);
+    return { pct: out ? done / out : null, avgW: ws.length ? ws.reduce((a, b) => a + b, 0) / ws.length : null, target: ds.reduce((a, x) => a + czTarget(x), 0) / 7,
+      owed: ds[6] <= today ? owedAfter[ds[6]] : ds[0] <= today && owedAfter[today] != null ? owedAfter[today] : null }; };
+  return { recs, day, sc, wts, avg7, owedAfter, owed: owedAfter[today] != null ? owedAfter[today] : today > CZ1 ? owedAfter[CZ1] : 0, streak, best, week };
+}
 
 class Component extends DCLogic {
   state = { now: Date.now(), me: (() => { try { return localStorage.getItem(MEKEY); } catch (e) { return null; } })(), data: load(), page: 'home', postId: null, cat: 'All', chTab: 'Open', noteTab: 'All', modal: null, f: {}, ed: null, prevPage: 'edu' };
@@ -1122,6 +1516,167 @@ class Component extends DCLogic {
       const ck = dd.checkins.find(c => c.person === p && c.week === wk); if (ck) ck.workouts = cnt; });
   }
   setF(k, v) { this.setState(s => ({ f: Object.assign({}, s.f, { [k]: v }) })); }
+  // Daily Cadence: change one record (created on first touch). Only James can write.
+  czSave(id, fn) { if (this.state.me !== CZ_OWNER) return; this.upd(dd => { dd.cadence = dd.cadence || []; let r = dd.cadence.find(x => x.id === id); if (!r) { r = { id }; dd.cadence.push(r); } fn(r); r.updatedAt = Date.now(); }); }
+  // Typed fields show instantly and save after a short pause (one write per pause, not per keystroke).
+  czType(key, v, commit) {
+    this.setState(st => ({ czEdit: Object.assign({}, st.czEdit, { [key]: v }) }));
+    this.czT = this.czT || {}; clearTimeout(this.czT[key]);
+    this.czT[key] = setTimeout(() => { delete this.czT[key]; commit(v); this.setState(st => { const e = Object.assign({}, st.czEdit); if (e[key] === v) delete e[key]; return { czEdit: e }; }); }, 800);
+  }
+  czVals(today) {
+    const s = this.state, d = s.data, T = CZ_T, M = czModel(d, today), ed = s.czEdit || {};
+    const F = (key, stored, commit) => ({ v: Object.prototype.hasOwnProperty.call(ed, key) ? ed[key] : stored == null ? '' : String(stored), on: e => this.czType(key, e.target.value, commit) });
+    const save = (id, fn) => this.czSave(id, fn);
+    const pctTxt = x => (x == null ? '—' : Math.round(x * 100) + '%');
+    const dayLabel = iso => fmt(iso, { weekday: 'short', month: 'short', day: 'numeric' });
+    const lb = v => (v == null ? '—' : v.toFixed(1));
+    const signed = v => (v > 0.04 ? '+' : v < -0.04 ? '−' : '') + Math.abs(v).toFixed(1);
+    const check = (on, onClick) => ({ mark: on ? '✓' : '', bg: on ? T.accent : 'transparent', border: on ? T.accent : T.fieldBorder, onClick });
+    const yn = (val, set) => [['Y', 'Yes'], ['N', 'No']].map(([k, l]) => ({ label: l, bg: val === k ? T.accentSoft : 'transparent', fg: val === k ? T.accent : T.muted, border: val === k ? T.accent : T.fieldBorder, onClick: () => set(val === k ? '' : k) }));
+    const before = today < CZ0, after = today > CZ1, idx = CZ_DAYS.indexOf(today);
+    const daysLeft = Math.max(0, Math.round((Date.parse(CZ1) - Date.parse(today)) / 864e5));
+
+    // ---- the day being edited (today unless a day was picked in the log) ----
+    const first = CZ_DAYS.find(x => czDow(x) !== 0);
+    const sel = s.czSel && CZ_DAYS.includes(s.czSel) ? s.czSel : before ? first : after ? CZ1 : today;
+    const rec = M.day(sel), sc = M.sc(sel), sab = czDow(sel) === 0, locked = sel > today, owedIn = M.owedAfter[add(sel, -1)] || 0;
+    const dayId = 'day-' + sel;
+    const tv = {
+      title: sel === today ? 'Today' : fmt(sel, { weekday: 'long' }), date: fmt(sel, { weekday: 'short', month: 'long', day: 'numeric' }),
+      isOther: !!s.czSel && s.czSel !== today && !before, back: () => this.setState({ czSel: null }),
+      sabbath: sab, locked: locked && !sab, active: !sab && !locked,
+      lockedText: before ? `Logging starts ${dayLabel(first)}. Sunday the 13th is Sabbath.` : `Opens ${dayLabel(sel)}.`,
+      score: sab ? 'Sabbath' : `${sc.done} of ${sc.out}`, pct: sab ? '' : pctTxt(sc.pct), pctColor: sc.perfect ? T.accent : T.ink,
+      bar: `${Math.round(sc.pct * 100)}%`, barBg: sc.perfect ? T.accent : sc.pct >= CZ_MIN ? T.ink : T.muted,
+      habits: czHabitsFor(sel).map(([k, l, hint]) => { const on = !!(rec.h || {})[k];
+        return Object.assign({ label: l, hint, labelColor: T.ink, hintColor: T.muted }, check(on, () => save(dayId, r => { r.h = Object.assign({}, r.h); r.h[k] = !r.h[k]; }))); }),
+      restNote: czDow(sel) >= 5 ? 'PM session: rest day, not counted.' : '',
+      weight: F('w-' + sel, rec.w, v => save(dayId, r => { r.w = v.trim(); })), target: `Target ${czTarget(sel).toFixed(1)} lb`,
+      notes: F('n-' + sel, rec.notes, v => save(dayId, r => { r.notes = v; })),
+      showPayback: !sab && (owedIn > 0 || !!rec.payback),
+      payback: check(!!rec.payback, () => save(dayId, r => { r.payback = !r.payback; })),
+      paybackHint: rec.payback ? 'One extra 3-round Hyrox circuit, done.' : `You owe ${owedIn}. Tick when you’ve done one extra 3-round Hyrox circuit.`,
+    };
+
+    // ---- headline tiles ----
+    const tsc = M.sc(today), sunday = czDow(today) === 0, wk = M.week(add(today, -czDow(today)));
+    const tiles = [
+      { label: 'Today’s score', value: before || after ? '—' : sunday ? 'Sabbath' : pctTxt(tsc.pct), suffix: '', color: tsc.perfect ? T.accent : T.ink,
+        sub: before ? `Starts ${dayLabel(first)}` : after ? 'Challenge finished' : sunday ? 'Not scored, never breaks the streak' : `${tsc.done} of ${tsc.out} habits · minimum 80%` },
+      { label: 'Perfect-day streak', value: String(M.streak), suffix: M.streak === 1 ? 'day' : 'days', color: T.ink, sub: `Best: ${M.best} ${M.best === 1 ? 'day' : 'days'}` },
+      { label: 'This week', value: pctTxt(wk.pct), suffix: '', color: T.ink, sub: 'Habits done, Mon–Sat' },
+      { label: 'Workouts owed', value: String(M.owed), suffix: '', color: M.owed ? T.red : T.ink, sub: M.owed ? 'Extra Hyrox circuits to do' : 'All paid up' },
+      { label: 'Days left', value: String(daysLeft), suffix: '', color: T.ink, sub: before ? 'to Jan 30 · starts Dec 13' : after ? 'Jan 30 has passed' : `to Jan 30 · day ${idx + 1} of ${CZ_DAYS.length}` },
+    ];
+
+    // ---- weight chart: weigh-ins, 7-day average, target line ----
+    const W = M.wts, wk0 = Object.keys(W).sort(), vals = wk0.map(k => W[k]);
+    const lo = Math.floor(Math.min(CZ_W0 - 1, ...vals.map(v => v - 0.5))), hi = Math.ceil(Math.max(CZ_W1 + 1, ...vals.map(v => v + 0.5)));
+    const X0 = 44, X1 = 572, Y0 = 12, Y1 = 214;
+    const X = iso => X0 + ((X1 - X0) * CZ_DAYS.indexOf(iso)) / (CZ_DAYS.length - 1), Y = v => Y0 + (1 - (v - lo) / (hi - lo)) * (Y1 - Y0);
+    const pc = (v, of) => (100 * v / of).toFixed(2) + '%';
+    const step = hi - lo > 8 ? 2 : 1, grid = []; for (let v = lo; v <= hi; v += step) grid.push({ y: Y(v).toFixed(1), top: pc(Y(v), 250), label: String(v) });
+    const avgPts = CZ_DAYS.filter(x => x <= today && wk0.length && x >= wk0[0]).map(x => [x, M.avg7(x)]).filter(p => p[1] != null);
+    const lastAvg = avgPts.length ? avgPts[avgPts.length - 1] : null;
+    const chart = {
+      grid, targetD: `M${X(CZ0).toFixed(1)},${Y(CZ_W0).toFixed(1)} L${X(CZ1).toFixed(1)},${Y(CZ_W1).toFixed(1)}`, targetTop: pc(Y(CZ_W1), 250), targetLeft: pc(X1 + 8, 640),
+      avgD: avgPts.length > 1 ? avgPts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ') : '',
+      dots: wk0.map(x => ({ cx: X(x).toFixed(1), cy: Y(W[x]).toFixed(1), tip: `${dayLabel(x)} · ${W[x].toFixed(1)} lb · 7-day avg ${lb(M.avg7(x))} · target ${czTarget(x).toFixed(1)}` })),
+      xl: ['2026-12-13', '2026-12-27', '2027-01-10', '2027-01-30'].map(x => ({ left: pc(X(x), 640), label: fmt(x), tx: x === CZ1 ? '-100%' : x === CZ0 ? '0' : '-50%' })),
+      showToday: !before && !after, todayX: X(today).toFixed(1),
+      head: lastAvg ? `7-day avg ${lastAvg[1].toFixed(1)} lb` : 'No weigh-ins yet',
+      sub: lastAvg ? `Target ${czTarget(lastAvg[0]).toFixed(1)} · ${signed(lastAvg[1] - czTarget(lastAvg[0]))} lb` : 'Log your morning weight in the checklist',
+      subColor: lastAvg && lastAvg[1] < czTarget(lastAvg[0]) - 0.05 ? T.red : T.muted,
+    };
+
+    // ---- weekly check-ins and rocks ----
+    const wrec = sat => M.recs['week-' + sat] || {};
+    const latest = key => { for (let i = CZ_SATS.length - 1; i >= 0; i--) { const v = wrec(CZ_SATS[i])[key]; if (v != null && v !== '') return v; } return null; };
+    const trained = latest('training') === 'Y', valcrest = czNum(latest('valcrest')) || 0, teachly = czNum(latest('teachly')) || 0;
+    const rocks = [
+      { title: 'Mulch Bros training done', value: trained ? 'Done' : 'Not done yet', pct: trained ? 1 : 0 },
+      { title: '3 paying clients for Valcrest Partners', value: `${valcrest} of 3`, pct: Math.min(1, valcrest / 3) },
+      { title: '500 paying users for Teachly AI', value: `${teachly.toLocaleString('en-US')} of 500`, pct: Math.min(1, teachly / 500) },
+    ].map(r => Object.assign(r, { bar: `${Math.round(r.pct * 100)}%`, pctText: `${Math.round(r.pct * 100)}%`, barBg: r.pct >= 1 ? T.accent : T.ink }));
+    const weeks = CZ_SATS.map(sat => { const w = M.week(add(sat, -6)), r = wrec(sat), id = 'week-' + sat, cur = today >= add(sat, -6) && today <= sat, gap = w.avgW != null ? w.avgW - w.target : null;
+      const setK = k => v => save(id, x => { x[k] = v; });
+      return { title: `Week ending ${dayLabel(sat)}`, tag: cur ? 'This week' : '', border: cur ? T.accent : T.border,
+        stats: [
+          { label: 'Habits done', value: pctTxt(w.pct), color: T.ink },
+          { label: 'Avg weight', value: w.avgW != null ? `${w.avgW.toFixed(1)} lb` : '—', color: T.ink },
+          { label: 'Target', value: `${w.target.toFixed(1)} lb`, color: T.muted },
+          { label: 'Vs target', value: gap != null ? `${signed(gap)} lb` : '—', color: gap != null && gap < -0.05 ? T.red : T.ink },
+          { label: 'Workouts owed', value: w.owed != null ? String(w.owed) : '—', color: w.owed ? T.red : T.ink },
+        ],
+        valcrest: F('vc-' + sat, r.valcrest, setK('valcrest')), teachly: F('tc-' + sat, r.teachly, setK('teachly')),
+        training: yn(r.training, setK('training')), finance: yn(r.finance, setK('finance')),
+        win: F('win-' + sat, r.win, setK('win')), focus: F('fo-' + sat, r.focus, setK('focus')) }; });
+
+    // ---- daily log, grouped by week ----
+    const logWeeks = CZ_SATS.map(sat => { const sun = add(sat, -6), w = M.week(sun);
+      return { label: `Week of ${fmt(sun)}`, pct: w.pct == null ? '' : `${pctTxt(w.pct)} done`,
+        days: [0, 1, 2, 3, 4, 5, 6].map(i => { const iso = add(sun, i), r = M.day(iso), c = M.sc(iso), isSab = czDow(iso) === 0, fut = iso > today, past = iso < today;
+          return { wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][czDow(iso)], date: fmt(iso), sabbath: isSab, open: !isSab,
+            weight: czNum(r.w) ? czNum(r.w).toFixed(1) : '', notes: r.notes ? '✎' : '', paid: r.payback ? 'Payback ✓' : '',
+            score: isSab ? 'Sabbath' : fut ? '' : pctTxt(c.pct), scoreColor: isSab ? T.faint : c.perfect ? T.accent : past && c.pct < CZ_MIN ? T.red : iso === today ? T.muted : T.ink,
+            dots: czHabitsFor(iso).map(h => ({ bg: (r.h || {})[h[0]] ? T.accent : T.track })),
+            opacity: fut && !isSab ? 0.45 : 1, bg: iso === sel && !isSab ? T.accentSoft : 'transparent', cursor: isSab || fut ? 'default' : 'pointer',
+            onClick: () => { if (isSab || fut) return; this.setState({ czSel: iso === today ? null : iso }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } }; }) }; });
+
+    // ---- lift log ----
+    const lifts = (d.cadence || []).filter(x => x.type === 'lift').sort((a, b) => (a.date === b.date ? (a.createdAt || 0) - (b.createdAt || 0) : a.date < b.date ? -1 : 1));
+    const liftTxt = x => `${x.sets} × ${x.reps} · ${x.wt == null ? 'bodyweight' : x.wt + ' lb'}`;
+    const prevOf = (x, i) => { for (let j = i - 1; j >= 0; j--) if (lifts[j].ex === x.ex) return lifts[j]; return null; };
+    const liftRows = lifts.map((x, i) => { const p = prevOf(x, i), w = x.wt || 0, pw = p ? p.wt || 0 : 0;
+      const verdict = !p ? 'first' : w > pw || (w === pw && (x.reps > p.reps || (x.reps === p.reps && x.sets > p.sets))) ? 'yes' : w === pw && x.reps === p.reps && x.sets === p.sets ? 'same' : 'no';
+      const V = { first: ['First entry', T.muted, 'transparent'], yes: ['Beat it ✓', T.accent, T.accentSoft], same: ['Matched', T.ink, T.track], no: ['Not this time', T.red, T.redSoft] }[verdict];
+      return { ex: x.ex, date: dayLabel(x.date), now: liftTxt(x), last: p ? `Last: ${liftTxt(p)}` : '', verdict: V[0], vFg: V[1], vBg: V[2],
+        onDelete: () => { let ok = true; try { ok = window.confirm(`Delete this ${x.ex} entry?`); } catch (e) {} if (ok) this.upd(dd => { dd.cadence = (dd.cadence || []).filter(y => y.id !== x.id); }); } }; }).reverse();
+    const lf = Object.assign({ date: today < CZ0 ? CZ0 : today > CZ1 ? CZ1 : today, ex: '', sets: '', reps: '', wt: '' }, s.czLift || {});
+    const setL = k => e => { const v = e.target.value; this.setState(st => ({ czLift: Object.assign({}, lf, st.czLift, { [k]: v }) })); };
+    const lastEx = lf.ex ? lifts.filter(x => x.ex === lf.ex).pop() : null;
+    const liftOk = lf.ex && +lf.sets > 0 && +lf.reps > 0 && (lf.wt === '' || +lf.wt >= 0) && lf.date;
+    const lift = { f: lf, exOpts: CZ_LIFTS.map(v => ({ v })), on: { date: setL('date'), ex: setL('ex'), sets: setL('sets'), reps: setL('reps'), wt: setL('wt') },
+      hint: lastEx ? `Last time (${dayLabel(lastEx.date)}): ${liftTxt(lastEx)}` : lf.ex ? 'No entries for this lift yet.' : 'Log the last set of each lift. Leave weight blank for bodyweight.',
+      opacity: liftOk ? 1 : 0.4,
+      add: () => { if (!liftOk) return; save('lift-' + uid(), r => Object.assign(r, { type: 'lift', date: lf.date, ex: lf.ex, sets: +lf.sets, reps: +lf.reps, wt: lf.wt === '' ? null : +(+lf.wt).toFixed(1), createdAt: Date.now() }));
+        this.setState({ czLift: { date: lf.date, ex: '', sets: '', reps: '', wt: '' } }); },
+      rows: liftRows, empty: !liftRows.length };
+
+    // ---- measurements ----
+    const mrows = [['base1', 'Baseline · ~3 months ago', true], ['base2', 'Baseline · last week', true]].concat(CZ_SATS.map(sat => [sat, dayLabel(sat), false]));
+    const meas = mrows.map(([k, label, base]) => { const r = M.recs['meas-' + k] || {}, id = 'meas-' + k, setK = f => v => save(id, x => { x[f] = v; });
+      const auto = !base ? M.avg7(k) : null;
+      return { label, isBase: base, isSat: !base, autoW: auto != null ? `${auto.toFixed(1)} lb` : '—',
+        w: F('mw-' + k, r.w, setK('w')), la: F('mla-' + k, r.la, setK('la')), ra: F('mra-' + k, r.ra, setK('ra')), chest: F('mch-' + k, r.chest, setK('chest')), waist: F('mwa-' + k, r.waist, setK('waist')),
+        photos: check(!!r.photos, () => save(id, x => { x.photos = !x.photos; })) }; });
+    const mvals = mrows.map(([k]) => M.recs['meas-' + k] || {});
+    const change = fn => { const v = mvals.map(fn).filter(x => x != null); return v.length >= 2 ? `${signed(v[v.length - 1] - v[0])} in` : '—'; };
+    const measSum = [
+      { label: 'Arms, avg L + R', value: change(r => (czNum(r.la) != null && czNum(r.ra) != null ? (czNum(r.la) + czNum(r.ra)) / 2 : null)) },
+      { label: 'Chest', value: change(r => czNum(r.chest)) },
+      { label: 'Waist', value: change(r => czNum(r.waist)) },
+    ];
+
+    // ---- workouts plan ----
+    const todayName = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][czDow(today)];
+    const lighter = today >= '2027-01-11' && today <= '2027-01-16';
+    const plan = CZ_PLAN.map(([day, am, hy, pm]) => ({ day, am, hy, pm, isToday: day === todayName, border: day === todayName ? T.accent : T.border, tag: day === todayName ? (lighter ? 'Today · lighter week' : 'Today') : '' }));
+
+    const rulesRec = M.recs.rules || {};
+    const tabs = [['log', 'Daily log'], ['lifts', 'Lift log'], ['plan', 'Workouts'], ['meas', 'Measurements'], ['weekly', 'Weekly check-in'], ['rocks', 'Rocks'], ['rules', 'Rules']];
+    const tab = s.czTab || 'log';
+    return {
+      kicker: before ? 'Starts Sunday, Dec 13' : after ? 'Finished Jan 30' : `Day ${idx + 1} of ${CZ_DAYS.length}`,
+      tiles, tv, chart, rocks, rocksDue: after ? 'Due Jan 30' : `Due Jan 30 · ${daysLeft} days left`,
+      tabs: tabs.map(([k, l]) => ({ label: l, bg: tab === k ? T.cardHi : 'transparent', fg: tab === k ? T.ink : T.muted, border: tab === k ? T.fieldBorder : 'transparent', onClick: () => this.setState({ czTab: k }) })),
+      isLog: tab === 'log', isLifts: tab === 'lifts', isPlan: tab === 'plan', isMeas: tab === 'meas', isWeekly: tab === 'weekly', isRocks: tab === 'rocks', isRules: tab === 'rules',
+      logWeeks, lift, plan, planNote: CZ_PLAN_NOTE, recovery: CZ_RECOVERY, meas, measSum, weeks,
+      rules: F('rules', rulesRec.text != null ? rulesRec.text : CZ_RULES, v => save('rules', r => { r.text = v; })),
+      rulesHint: rulesRec.updatedAt ? `Saved ${new Date(rulesRec.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · saves as you type` : 'Copied from your Google Sheet · saves as you type',
+    };
+  }
 
   renderVals() {
     const s = this.state, d = s.data, me = s.me;
@@ -1344,13 +1899,22 @@ class Component extends DCLogic {
     const bookMatch = (f.title || '').match(/^read\s+(.+?)(\s+by\s+.+)?$/i);
     const assignText = bookMatch ? `Write a blog post about ${bookMatch[1]}` : 'Write a blog post on this challenge';
 
+    // ---- Daily Cadence (James only) ----
+    const czOn = s.page === 'cadence' && me === CZ_OWNER;
+    const cz = czOn ? this.czVals(today) : null;
+    const T = CZ_T;
+    const hd = czOn
+      ? { pageBg: T.bg + ' radial-gradient(1100px 520px at 50% -140px, rgba(134,197,240,0.12), transparent 70%) no-repeat', bg: 'rgba(11,17,23,0.86)', border: T.border, ink: T.ink, muted: T.muted, logoBg: T.ink, logoFg: T.bg, btnBg: 'rgba(255,255,255,0.05)', btnBorder: T.fieldBorder, ctaBg: T.ink, ctaFg: T.bg, ctaHover: '#FFFFFF' }
+      : { pageBg: '#F5F5F2', bg: 'rgba(245,245,242,0.92)', border: '#E7E6E1', ink: INK, muted: MUTED, logoBg: '#18181B', logoFg: '#fff', btnBg: '#fff', btnBorder: '#E1E0DA', ctaBg: '#18181B', ctaFg: '#fff', ctaHover: '#000' };
+
     return {
+      isCadence: czOn, cz: cz || {}, hd,
       syncText: !DB ? 'This device only' : s.sync === 'error' ? 'Not synced' : s.sync === 'saving' ? 'Saving…' : 'Synced',
       syncColor: !DB ? '#8E8E93' : s.sync === 'error' ? RED : s.sync === 'saving' ? '#8E8E93' : '#3E7C5A',
       syncTip: !DB ? 'No shared database connected yet' : s.sync === 'error' ? 'Could not reach the shared database. Changes are kept on this device.' : 'Shared with James and Maxwell',
       toast: s.toast || '', hasToast: !!s.toast, clearToast: () => this.setState({ toast: '' }),
       onToast: () => { const id = s.toastPostId; this.setState({ toast: '', toastPostId: null, toastAt: 0 }); if (id && d.posts.some(x => x.id === id)) this.go('post', { postId: id, prevPage: s.page === 'post' ? s.prevPage : s.page }); },
-      hasMe: !!me, notifOpen: !!s.notifOpen && !!me, bellBg: s.notifOpen ? '#fff' : 'transparent',
+      hasMe: !!me, notifOpen: !!s.notifOpen && !!me, bellBg: s.notifOpen ? hd.btnBg : 'transparent',
       hasUnread: unreadCount > 0, unreadCount: unreadCount > 9 ? '9+' : String(unreadCount),
       notifs, noNotifs: !notifs.length, noNotifsText: me ? `When ${other(me)} publishes a blog post, it shows up here.` : '',
       notifSub: unreadCount ? `${unreadCount} new` : 'All caught up',
@@ -1359,13 +1923,13 @@ class Component extends DCLogic {
         try { localStorage.setItem(k.seen, String(Date.now())); localStorage.setItem(k.toasted, String(Math.max(Date.now(), this.notifGet(k.toasted, 0)))); } catch (e) {}
         this.setState({ notifOpen: true, notifSince: since, toast: s.toastPostId ? '' : s.toast, toastPostId: null }); },
       closeNotif: () => this.setState({ notifOpen: false }),
-      needWho: !me, whoOptions: P.map(p => ({ name: p, initial: p[0], color: COL[p], pick: () => { try { localStorage.setItem(MEKEY, p); } catch (e) {} this.setState({ me: p }); } })),
+      needWho: !me, whoOptions: P.map(p => ({ name: p, initial: p[0], color: COL[p], pick: () => { try { localStorage.setItem(MEKEY, p); } catch (e) {} this.setState({ me: p, page: p !== CZ_OWNER && s.page === 'cadence' ? 'home' : s.page }); } })),
       meName: me || 'Choose', meInitial: me ? me[0] : '?', meColor: me ? COL[me] : '#8E8E93',
       onSwitch: () => this.setState({ me: null }),
       goHome: () => this.go('home'), goChallenges: () => this.go('challenges'),
-      nav: [['home', 'Home'], ['fitness', 'Fitness'], ['library', 'The Library'], ['edu', 'Education'], ['thoughts', 'Thoughts'], ['challenges', 'Challenges']].map(([k, l]) => {
+      nav: [['home', 'Home'], ['fitness', 'Fitness'], ['library', 'The Library'], ['edu', 'Education'], ['thoughts', 'Thoughts'], ['challenges', 'Challenges']].concat(me === CZ_OWNER ? [['cadence', 'Daily Cadence']] : []).map(([k, l]) => {
         const on = s.page === k || (k === 'edu' && (s.page === 'post' || s.page === 'editor')) || (k === 'library' && s.page === 'book');
-        return { label: l, color: on ? INK : MUTED, border: on ? INK : 'transparent', onClick: () => this.go(k) }; }),
+        return { label: l, color: on ? hd.ink : hd.muted, border: on ? hd.ink : 'transparent', onClick: () => this.go(k) }; }),
       isHome: s.page === 'home', isFitness: s.page === 'fitness', isLibrary: s.page === 'library', isEdu: s.page === 'edu', isPost: s.page === 'post' && !!pPost, isEditor: s.page === 'editor', isChallenges: s.page === 'challenges', hasRecap: recap.any, recapRange: `${fmt(recap.week)} – ${fmt(recap.end, { year: 'numeric' })}`,
       recapPeople: recap.people.map(x => ({ name: x.name, initial: x.name[0], color: COL[x.name], noNotes: !x.count,
         meta: x.count ? `· ${x.count} note${x.count === 1 ? '' : 's'}` : '',
